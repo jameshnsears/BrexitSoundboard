@@ -1,3 +1,0 @@
-&bull; Improve Edge to Edge support
-&bull; Latest screenshot assets
-&bull; Bump dependencies &amp; IDE: Android Studio Panda 2 | 2025.3.2

@@ -4,7 +4,6 @@
         <ignore path="src/main/res/drawable/boris.png" />
         <ignore path="src/main/res/drawable/david.png" />
         <ignore path="src/main/res/drawable/liam.png" />
-        <ignore path="src/main/res/drawable/suggestionbox.png" />
         <ignore path="src/main/res/drawable/theresa.png" />
     </issue>
 </lint>

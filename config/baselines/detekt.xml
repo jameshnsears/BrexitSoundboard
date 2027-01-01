@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+    <ManuallySuppressedIssues />
+    <CurrentIssues>
+        <ID>MagicNumber:AuditEventHelper.kt$AuditEventHelper.Companion$100</ID>
+        <ID>MagicNumber:AuditEventHelper.kt$AuditEventHelper.Companion$40</ID>
+        <ID>SwallowedException:MediaPlayerHelper.kt$MediaPlayerHelper$e: IllegalStateException</ID>
+        <ID>TooGenericExceptionCaught:MediaPlayerHelper.kt$MediaPlayerHelper$e: Exception</ID>
+    </CurrentIssues>
+</SmellBaseline>

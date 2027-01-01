@@ -1,15 +1,14 @@
 <resources>
-    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/colorRed</item>
-        <item name="colorPrimaryDark">@color/colorRed</item>
-        <item name="colorAccent">@color/colorBlue</item>
 
-        <item name="colorSecondaryContainer">#E1E2E1</item>
-        <item name="colorOnSecondaryContainer">#1C1B1F</item>
+    <style name="AppThemeBase" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/windowBackground</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:statusBarColor">@color/statusBarBackground</item>
+        <item name="android:windowLightStatusBar">@bool/windowLightStatusBar</item>
+    </style>
 
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">true</item>
-
-        <item name="materialButtonStyle">@style/Widget.Material3.Button.TonalButton</item>
+    <style name="AppTheme" parent="AppThemeBase">
+        <item name="android:navigationBarColor">@color/navigationBarBackground</item>
+        <item name="android:windowLightNavigationBar">@bool/windowLightNavigationBar</item>
     </style>
 </resources>

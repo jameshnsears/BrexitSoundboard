@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorRed">#cf142b</color>
     <color name="colorWhite">#FFFFFF</color>
-    <color name="colorBlue">#00247d</color>
-    <color name="colorGrey">#FFBEBEBE</color>
-    <color name="colorLightGrey">#A1BEBEBE</color>
+    <color name="windowBackground">@color/colorWhite</color>
+    <color name="statusBarBackground">@color/colorWhite</color>
+    <color name="navigationBarBackground">@color/colorWhite</color>
 </resources>

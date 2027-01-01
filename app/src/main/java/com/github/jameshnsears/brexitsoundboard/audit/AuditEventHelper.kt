@@ -2,6 +2,7 @@ package com.github.jameshnsears.brexitsoundboard.audit
 
 import android.app.Application
 import android.os.Bundle
+import androidx.annotation.VisibleForTesting
 import com.google.firebase.analytics.FirebaseAnalytics
 import timber.log.Timber
 import java.util.concurrent.ConcurrentHashMap
@@ -25,19 +26,23 @@ class AuditEventHelper {
             }
         }
 
+        @VisibleForTesting
+        internal fun resetForTesting() {
+            auditEventHelperSingleton = null
+            firebaseAnalytics = null
+        }
+
         fun auditEvent(
-            event: Event?,
+            event: Event,
             value: String,
         ) {
-            val auditProperties = ConcurrentHashMap<String, String>()
-            var keyName: String
-            when (event) {
-                Event.SOUND -> keyName = "SOUND"
-                Event.MEDIA_LIBRARY -> keyName = "MEDIA_LIBRARY"
-                else -> {
-                    keyName = "PERSON"
+            val keyName =
+                when (event) {
+                    Event.PERSON -> "PERSON"
+                    Event.SOUND -> "SOUND"
+                    Event.MEDIA_LIBRARY -> "MEDIA_LIBRARY"
                 }
-            }
+            val auditProperties = ConcurrentHashMap<String, String>()
             auditProperties[keyName] = value
             trackEvent(keyName, auditProperties)
         }

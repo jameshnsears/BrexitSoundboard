@@ -1,0 +1,5 @@
+&bull; Favourites
+&bull; Ringtone / Notification / Alarm / etc
+&bull; Convert app to Compose / M3 Expressive
+&bull; Bump dependencies
+&bull; IDE: Android Studio Rabbit 3 | 2026.2.3 Patch 1

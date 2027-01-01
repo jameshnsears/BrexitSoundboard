@@ -32,31 +32,56 @@ class MediaPlayerHelper {
 
     /**
      * Plays a sound from a raw resource. Resets any currently playing sound first.
+     *
+     * @return true when playback started successfully.
      */
     fun play(
         context: Context,
         rawSoundId: Int,
-    ) {
+        onPlaybackEnded: () -> Unit = {},
+    ): Boolean {
         reset()
+        var player: MediaPlayer? = null
+        var started = false
         try {
-            mediaPlayer =
-                MediaPlayer.create(context, rawSoundId)?.apply {
-                    setOnCompletionListener {
-                        reset()
-                    }
-                    setOnErrorListener { _, what, extra ->
-                        Timber.e("MediaPlayer error: what=$what, extra=$extra")
-                        reset()
-                        true
-                    }
-                    start()
-                }
-            if (mediaPlayer == null) {
+            player = MediaPlayer.create(context, rawSoundId)
+            if (player == null) {
                 Timber.e("Failed to create MediaPlayer for resource ID: %d", rawSoundId)
+            } else {
+                mediaPlayer = player
+                player.setOnCompletionListener {
+                    this@MediaPlayerHelper.reset()
+                    onPlaybackEnded()
+                }
+                player.setOnErrorListener { _, what, extra ->
+                    Timber.e("MediaPlayer error: what=$what, extra=$extra")
+                    this@MediaPlayerHelper.reset()
+                    onPlaybackEnded()
+                    true
+                }
+                player.start()
+                started = true
             }
         } catch (e: Exception) {
             Timber.e(e, "Exception while playing sound")
             reset()
         }
+        return started
     }
+
+    /**
+     * Returns the duration of the current sound in milliseconds, or 0 when unavailable.
+     */
+    fun durationMillis(): Long =
+        mediaPlayer?.let { player ->
+            try {
+                player.duration.toLong()
+            } catch (e: IllegalStateException) {
+                // MediaPlayer was not in a state where duration could be read.
+                0L
+            } catch (e: Exception) {
+                Timber.e(e, "Error reading MediaPlayer duration")
+                0L
+            }
+        } ?: 0L
 }
